@@ -5753,19 +5753,21 @@ Offset_0x004844: ; Sonic 2 Left over modified for MGz act 2 boss
 		cmpi.b	#6,(Obj_Player_One+Obj_Routine).w	; is the player dead?
 		bcc.s	Offset_0x00486E		; if yes, branch
 		move.b	#2,Obj_Routine(a0)
-		move.w	#0,Obj_Speed_X(a0)		;no x speed
-		move.w	#0,Obj_Speed_Y(a0)		;no y speed
+		clr.w	Obj_Speed_X(a0)		;no x speed
+		clr.w	Obj_Speed_Y(a0)		;no y speed
 		;move.w	#$3C90,Obj_X(a0)			;move to this x coord
-		move.w	#$0760,Obj_Y(a0)
+		subi.w	#$0030,Obj_Y(a0)
 		bset	#1,Obj_Status(a0)
 		bclr	#2,Obj_Status(a0)
-		bclr	#3,Obj_Status(a0)
+		bclr	#5,Obj_Status(a0)
+		bclr	#4,Obj_Status(a0)
 		move.b	#1,Obj_Ani_Flag(a0)		;force animation restart
 		move.b	#0,Obj_Ani_Number(a0)		;walk animation
                 cmpi.w  #Miles_Alone, (Player_Selected_Flag).w  ; is this tails alone game?
                 beq.s   Offset_0x004882				;if yes, branch
                 move.w  #$0006, (Miles_CPU_Routine).w                ; $FFFFF708
 		move.w	(Obj_Player_One+Obj_X).w,(Obj_Player_Two+Obj_X).w;move to this x coord
+		move.w	(Obj_Player_One+Obj_Y).w,(Obj_Player_Two+Obj_Y).w;move to this y coord
 		subi.w	#$18,(Obj_Player_Two+Obj_Y).w				;get him flying
 		move.b	#$25,(Obj_Player_Two+Obj_Ani_Number).w		;used to be $20, flying anim
 		move.b	#1,(Level_Boundaries_Flag).w		;flying status
@@ -6012,21 +6014,64 @@ Clear_End_Level_Art_Load_Flag:                                 ; Offset_0x004B0A
 ; ->>>
 ;===============================================================================                 
 S2_Test_End_Level_Art_Load:                                    ; Offset_0x004B12
+		;level order code
+;Offset_0x005B70
                 cmpi.w  #AIz_Act_2,(Current_Zone).w
                 beq.s   Set_End_Level_Flag                     ; Offset_0x004B80
                 cmpi.w  #MGz_Act_1,(Current_Zone).w
                 beq.s   Set_End_Level_Flag                     ; Offset_0x004B80
-                cmpi.w  #Iz_Act_2,(Current_Zone).w
+                cmpi.w  #Iz_Act_1,(Apparent_Zone).w
                 beq.s   Set_End_Level_Flag                     ; Offset_0x004B80
 ;unused                cmpi.w  #LBz_Act_1,(Current_Zone).w
 ;unused                beq.s   Set_End_Level_Flag                     ; Offset_0x004B80
-		move.b	#1,(Current_Act).w  
+NextAct:		;s2 end of act code was used here +s3 level select
+		moveq	#0,d0
+		move.b	(Apparent_Zone).w,d0
+		add.w	d0,d0
+		add.b	(Apparent_Act).w,d0
+		add.w	d0,d0
+		lea	Level_Order(pc),a1
+		move.w	(a1,d0.w),d0
+                bmi     Menu_Game_Reset                        ; Offset_0x005C2C
+		move.w	D0,(Current_ZoneAndAct).w
+		move.w	D0,(Apparent_ZoneAndAct).w
 		move.b	#0,(Saved_Level_Flag).w
 		move.w  #$0001, (Restart_Level_Flag).w               ; $FFFFFE02
 Set_End_Level_Flag:                                            ; Offset_0x004B80
 		rts
-Dont_Set_End_Level_Flag:                                       ; Offset_0x004B86
-                rts
+;Dont_Set_End_Level_Flag:                                       ; Offset_0x004B86
+;                rts
+
+Level_Order:
+		dc.w    AIz_Act_2					; from AIZ1
+		dc.w    Hz_Act_1					; from AIZ2
+		dc.w    Hz_Act_2					; from HZ1
+		dc.w    MGz_Act_1					; from HZ2
+		dc.w    MGz_Act_2					; from MGZ1
+		dc.w    CNz_Act_1					; from MGZ2
+		dc.w    CNz_Act_2					; from CNZ1
+		dc.w    Iz_Act_1					; from CNZ2	;used to be Flying Battery
+		dc.w    FBz_Act_2					; from FBZ1
+		dc.w    Iz_Act_1					; from FBZ2
+		dc.w    Iz_Act_2					; from IZ1
+		dc.w    Reset_Game					; from IZ2	;end before LBz
+		dc.w    LBz_Act_2					; from LBZ1
+		dc.w    Reset_Game					; from LBZ2
+		;full zone order is not accounted for due to space concerns at the time
+		dc.w    Reset_Game					; from MVZ1	
+		dc.w    Reset_Game					; from MVZ2
+		dc.w    Reset_Game					; from SZ1
+		dc.w    Reset_Game					; from SZ2
+		dc.w    Reset_Game					; from LRZ1
+		dc.w    Reset_Game					; from LRZ2
+		dc.w    Reset_Game					; from SSZ1
+		dc.w    Reset_Game					; from SSZ2
+		dc.w    Reset_Game					; from DEZ1
+		dc.w    Reset_Game					; from DEZ2
+;		dc.w    Reset_Game					; from DDZ1
+;		dc.w    Reset_Game					; from DDZ2
+;		dc.w    Reset_Game					; from ID 0D 1
+;		dc.w    Reset_Game					; from ID 0D 2
 ;===============================================================================
 ; Rotina para testar e setar o flag de carga da arte de fim de fase
 ; ->>>
@@ -6039,26 +6084,15 @@ Dont_Set_End_Level_Flag:                                       ; Offset_0x004B86
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; Offset_0x004B88: Check_End_Level_Art_Load:
-CheckLoadSignpostArt:
-                cmpi.w  #AIz_Act_2,(Current_Zone).w
-                beq.s   SignpostUpdateTailsBounds                     ; Offset_0x004BC2
-                cmpi.w  #LBz_Act_2,(Current_Zone).w
-                beq.s   SignpostUpdateEnd                     ; Offset_0x004BC2
-		addi.w	#$100,(Current_ZoneAndAct).w  
-		addi.w	#$100,(Apparent_ZoneAndAct).w  
-		move.b	#0,(Current_Act).w  
-		move.b	#0,(Apparent_Act).w  
-		move.b	#0,(Saved_Level_Flag).w
-		move.w  #$0001, (Restart_Level_Flag).w               ; $FFFFFE02
-		rts
-
+;CheckLoadSignpostArt:
+;		rts
 ; ---------------------------------------------------------------------------
 ; Offset_0x004BC2: S2_Set_End_Level_Miles_Boundaries: 
-SignpostUpdateTailsBounds:
-		rts
+;SignpostUpdateTailsBounds:
+;		rts
 ; Offset_0x004BE8 Exit_S2_Check_End_Level_Art_Load:
-SignpostUpdateEnd:
-		jmp	Menu_Game_Reset
+;SignpostUpdateEnd:
+;		jmp	Menu_Game_Reset
 ; End of function CheckLoadSignpostArt
 
 ;===============================================================================
@@ -6956,6 +6990,7 @@ Offset_0x005B2A:
 Offset_0x005B70:
                 move.w  (Level_Select_Menu_Cursor).w, D0             ; $FFFFFF82
                 add.w   D0, D0
+LevelSelect_NoCursor:
                 move.w  Menu_Level_Select_Array(PC, D0), D0    ; Offset_0x005BF2
                 bmi     Menu_Game_Reset                        ; Offset_0x005C2C
                 cmpi.w  #Disabled_Level, D0                              ; $5555
@@ -6990,6 +7025,7 @@ Menu_Run_SK_Special_Stage:                                     ; Offset_0x005B9E
 ;-------------------------------------------------------------------------------
 Menu_Level_Select_Array:                                       ; Offset_0x005BF2
                 dc.w    AIz_Act_1                                        ; $0000
+Menu_Level_Select_Array_SkipAIz1:
                 dc.w    AIz_Act_2                                        ; $0001
                 dc.w    Hz_Act_1                                         ; $0100
                 dc.w    Hz_Act_2                                         ; $0101
@@ -7003,10 +7039,10 @@ Menu_Level_Select_Array:                                       ; Offset_0x005BF2
                 dc.w    Iz_Act_2                                         ; $0501
                 dc.w    LBz_Act_1                                        ; $0600
                 dc.w    LBz_Act_2                                        ; $0601
-                dc.w    Disabled_Level                                  ; $5555
-                dc.w    Disabled_Level                                  ; $5555
-                dc.w    Disabled_Level                          	; $5555
-                dc.w    Disabled_Level                                  ; $5555
+                dc.w    Disabled_Level                                  	 ; $5555
+                dc.w    Disabled_Level                                  	 ; $5555
+                dc.w    Disabled_Level                          		 ; $5555
+                dc.w    Disabled_Level                                  	 ; $5555
                 dc.w    Alz_Act_1                                        ; $0E00
                 dc.w    BPz_Act_1                                        ; $0F00
                 dc.w    DPz_Act_1                                        ; $1000
