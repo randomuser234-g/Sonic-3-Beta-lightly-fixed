@@ -34,27 +34,25 @@
 
 -Hz Act 1 boss plays the correct theme
 
+-2p menu bug "fixed"
+
+-Bubble shield gives you air
+
 For the changes go to the commits section
 
 Current progress of zones 1-7
 
 With debug all zones playable starting from AIz, all characters can use debug mode and 2P skip cutscene events
 
-Progress without debug:
+note that totally unbeatable zones are removed from play order, all "beatable" zones are accessible (AIz to Iz)
 
-Sonic & Tails: Flying Battery Act 2, then softlock (requires co-op to get to this)
+Known biggest issues with zones
 
-Sonic Alone: Flying Battery Act 1 softlock, no platforms in area
+Marble garden boss can be frustrating to play since the collision doensn't stop moving
 
-"Knuckles" Alone: Flying Battery Act 1 softlock, no platforms in area
+Flying Battery Zone and Launch Base Zone softlock (FBz has almost no objects,LBz 1 softlocks at Knuckles)
 
-Tails Alone: Carnival night, crash on touching objects, the "fix" from earlier isn't actually doing anything
-
-Zones before the listed up here are beatable without debug (AIz to CNz)
-
-2p menu bug "fixed"
-
-Note that in some instances when code is removed it is to "make room" for different code. I can't seem to get it to work in those instances without the game freaking out by breaking all the music.
+Note that in some instances when code is removed it is to "make room" for different code. I can't seem to get it to work when it expands to 4MB without the game freaking out by breaking all the music.
 
 Sound test codes such as 2,4,5,6 are not original, they have been in the game by default. 7 emeralds but super check was disabled originally.
 
