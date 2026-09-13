@@ -108,10 +108,15 @@ Offset_0x00D280:
                 bne.s   Miles_ControlsLock                     ; Offset_0x00D2A2
 		cmpi.b	#1,(Tails_Carry_Sonic).w
 		bne.s	Miles_AfterRemovingFly3
+		bsr.s	Tails_ForceLetGoSonic
+		bra.s	Miles_AfterRemovingFly3
+Tails_ForceLetGoSonic:
 		lea	(Obj_Player_One).w,a1
+Tails_ForceLetGoSonicAlreadyA1:
 		clr.b	object_control(a1)
 		bset	#1,Obj_Status(a1)
 		move.b	#0,(Tails_Carry_Sonic).w
+		rts
 Miles_AfterRemovingFly3:
                 movem.l A4-A6, -(A7)
                 moveq   #$00, D0
@@ -649,8 +654,7 @@ Offset_0x00D8C6:
 		move.b	#1,(Tails_Carry_Sonic).w
                 andi.b  #$70, D0
                 beq     Offset_0x00D944
-                clr.b   Obj_Player_Control(A1)                           ; $002E
-		clr.b	(Tails_Carry_Sonic).w
+		bsr.w	Tails_ForceLetGoSonicAlreadyA1
 		move.b	#2,Obj_Ani_Number(a1)
                 clr.b   (A2)
                 move.b  #$12, $0001(A2)	;---
@@ -671,8 +675,7 @@ Offset_0x00D91C:
                 andi.w  #$7FFF, Obj_Art_VRAM(A1)                         ; $000A
                 rts
 Offset_0x00D930:
-                clr.b   Obj_Player_Control(A1)                           ; $002E
-		clr.b	(Tails_Carry_Sonic).w
+		bsr.w	Tails_ForceLetGoSonicAlreadyA1
                 clr.b   (A2)
                 move.b  #$78, $0001(A2)
                 andi.w  #$7FFF, Obj_Art_VRAM(A1)                         ; $000A
@@ -824,10 +827,7 @@ Offset_0x00DB50:
 Miles_MdNormal:                                                ; Offset_0x00DB5A
 		cmpi.b	#1,(Tails_Carry_Sonic).w
 		bne.s	Miles_AfterRemovingFly
-		lea	(Obj_Player_One).w,a1
-		clr.b	object_control(a1)
-		bset	#1,Obj_Status(a1)
-		move.b	#0,(Tails_Carry_Sonic).w
+		bsr.w	Tails_ForceLetGoSonic
 Miles_AfterRemovingFly:
                 bsr     Miles_Spindash                         ; Offset_0x00E39C
                 bsr     Miles_Jump                             ; Offset_0x00E238

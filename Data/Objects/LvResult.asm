@@ -141,11 +141,9 @@ LevelResults_AddTotalBonus:
 		jsr	(Add_Points_P1).l
 		move.w	(Level_Frame_Count).w,d0
 		andi.w	#3,d0
-		bne.s	LevelResults_AddTotalBonusEND
+		bne.s	Offset_0x02490C
 		move.w	#S2_Add_Points_Blip_Sfx,d0			
 		jmp	(Play_Music).l
-LevelResults_AddTotalBonusEND:
-		rts
 ; ===========================================================================
 ; Offset_0x024954:
 LevelResults_SetTimer:
@@ -162,6 +160,7 @@ LevelResults_Wait2:
 ; ---------------------------------------------------------------------------
 
 Offset_0x02496A:
+		jsr	S2_Test_End_Level_Art_Load
 		tst.w	Obj_Control_Var_00(a0)
 		beq.s	LevelResults_EndLevel
 		addq.w	#1,Obj_Control_Var_02(a0)
@@ -174,7 +173,6 @@ LevelResults_EndLevel:
 		beq.s	LevelResults_LoadAct2			; if not, branch
 		clr.b	(Player_Control_Lock_Flag).w
 		st	(End_Level_Flag).w
-		jsr	CheckLoadSignpostArt
 		jmp	(DeleteObject).l
 ; Offset_0x02498A:
 LevelResults_LoadAct2:
@@ -183,9 +181,7 @@ LevelResults_LoadAct2:
 		move.l	#Obj_TitleCard,(a0)
 		clr.b	Obj_Routine(A0)
 		st	Obj_Control_Var_0E(a0)
-		jsr	S2_Test_End_Level_Art_Load
-		jsr	Level_Load_Music
-		rts
+		jmp	Level_Load_Music
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------

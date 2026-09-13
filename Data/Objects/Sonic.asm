@@ -2068,9 +2068,13 @@ Sonic_ResetOnFloor:
 		beq.w	Miles_ResetOnFloor
 		cmpi.b	#1,(Tails_Carry_Sonic).w
 		bne.s	Sonic_NotFlying
+		bsr.s	Sonic_ForceLetGo
+		bra.s	Sonic_NotFlying
+Sonic_ForceLetGo:
 		clr.b	object_control(a0)
 		bset	#1,Obj_Status(a0)
 		move.b	#0,(Tails_Carry_Sonic).w
+		rts
 Sonic_NotFlying:		
 		move.b	Obj_Height_2(a0),d0
 		move.b	Obj_Height_3(a0),Obj_Height_2(a0)
