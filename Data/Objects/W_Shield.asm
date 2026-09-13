@@ -16,6 +16,8 @@
                 beq.s   Offset_0x01055C
                 bset    #$07, Obj_Art_VRAM(A0)                           ; $000A
 Offset_0x01055C:
+                move.w  Obj_Player_Last(A0), A1                          ; $0042
+		bsr.w	Resume_Music
                 move.l  #Offset_0x010562, (A0)
 Offset_0x010562:                
                 move.w  Obj_Player_Last(A0), A2                          ; $0042
@@ -23,6 +25,7 @@ Offset_0x010562:
                 bne.s   Offset_0x0105B0
                 btst    #Classic_Type, Obj_Player_Status(A2)        ; $00, $002F
                 beq.s   Offset_0x0105B2
+                move.b  #$1E, Obj_Subtype(A2)                            ; $002C
                 move.w  Obj_X(A2), Obj_X(A0)                      ; $0010, $0010
                 move.w  Obj_Y(A2), Obj_Y(A0)                      ; $0014, $0014
                 move.b  Obj_Status(A2), Obj_Status(A0)            ; $002A, $002A

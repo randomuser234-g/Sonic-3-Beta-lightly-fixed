@@ -2366,7 +2366,7 @@ Miles_Animate_Data:                                            ; Offset_0x00EC08
                 dc.w    Offset_0x00ED01-Miles_Animate_Data	;$11
                 dc.w    Offset_0x00ED05-Miles_Animate_Data	;$12
                 dc.w    Offset_0x00ED0B-Miles_Animate_Data	;$13
-                dc.w    Offset_0x00ED10-Miles_Animate_Data	;$14
+                dc.w    Offset_0x00ED10-Miles_Animate_Data	;$14	;hang onto hook
                 dc.w    Offset_0x00ED14-Miles_Animate_Data	;$15
                 dc.w    Offset_0x00ED1B-Miles_Animate_Data	;$16
                 dc.w    Offset_0x00ED1E-Miles_Animate_Data	;$17
@@ -2380,8 +2380,8 @@ Miles_Animate_Data:                                            ; Offset_0x00EC08
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$1F	;transform
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$20	;lying
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$21	;liedown
-                dc.w    Offset_0x00ED31-Miles_Animate_Data	;$22	;s3 specific
-                dc.w    Offset_0x00ED31-Miles_Animate_Data	;$23	;s3 specific
+                dc.w    Offset_0x00EC4A-Miles_Animate_Data	;$22	;s3 specific
+                dc.w    Offset_0x00ED10-Miles_Animate_Data	;$23	;s3 specific
                 dc.w    Offset_0x00ED45-Miles_Animate_Data	;$24	haulass
                 dc.w    Offset_0x00ED4F-Miles_Animate_Data	;$25	fly
 Offset_0x00EC4A:
