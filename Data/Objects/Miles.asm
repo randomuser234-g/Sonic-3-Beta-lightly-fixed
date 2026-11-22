@@ -6,9 +6,10 @@
                 lea     (Miles_Max_Speed).w, A4                         ; $FFFFFEC0
                 lea     (Distance_From_Top_P2).w, A5                 ; $FFFFEE2E
                 lea     (Obj_P2_Dust_Water_Splash).w, A6             ; $FFFFCC9E
-                move.w  (Sonic_Level_Limits_Min_X).w, (Miles_Level_Limits_Min_X).w ; $FFFFEE14, $FFFFEE1C
-                move.w  (Sonic_Level_Limits_Max_X).w, (Miles_Level_Limits_Max_X).w ; $FFFFEE16, $FFFFEE1E
-                move.w  (Sonic_Level_Limits_Max_Y).w, (Miles_Level_Limits_Max_Y).w ; $FFFFEE1A, $FFFFEE22
+                ;move.w  (Sonic_Level_Limits_Min_X).w, (Miles_Level_Limits_Min_X).w ; $FFFFEE14, $FFFFEE1C
+                ;move.w  (Sonic_Level_Limits_Max_X).w, (Miles_Level_Limits_Max_X).w ; $FFFFEE16, $FFFFEE1E
+                ;move.w  (Sonic_Level_Limits_Max_Y).w, (Miles_Level_Limits_Max_Y).w ; $FFFFEE1A, $FFFFEE22
+		;remove unique level bounds
                 cmpi.w  #Miles_Alone, (Player_Selected_Flag).w  ; $0002, $FFFFFF08
                 bne.s   Miles_Limits2P
 		tst.w	(Debug_Mode_Flag_Index).w		; is debug mode being used?
@@ -1423,16 +1424,19 @@ Miles_LevelBoundaries:                                         ; Offset_0x00E17C
                 asl.l   #$08, D0
                 add.l   D0, D1
                 swap.w  D1
-                move.w  (Miles_Level_Limits_Min_X).w, D0             ; $FFFFEE1C
+                ;move.w  (Miles_Level_Limits_Min_X).w, D0             ; $FFFFEE1C change from miles to sonic
+                move.w  (Sonic_Level_Limits_Min_X).w, D0             ; $FFFFEE1C change from miles to sonic
                 addi.w  #$0010, D0
                 cmp.w   D1, D0
                 bhi.s   Offset_0x00E1BA
+                ;move.w  (Sonic_Level_Limits_Max_X).w, D0             ; $FFFFEE1E
                 move.w  (Miles_Level_Limits_Max_X).w, D0             ; $FFFFEE1E
                 addi.w  #$0128, D0
                 cmp.w   D1, D0
                 bls.s   Offset_0x00E1BA
 Offset_0x00E1A4:
-                move.w  (Miles_Level_Limits_Max_Y).w, D0             ; $FFFFEE22
+                ;move.w  (Miles_Level_Limits_Max_Y).w, D0             ; $FFFFEE22
+                move.w  (Sonic_Level_Limits_Max_Y).w, D0             ; $FFFFEE22
                 addi.w  #$00E0, D0
                 cmp.w   Obj_Y(A0), D0                                    ; $0014
                 blt.s   Offset_0x00E1B4
@@ -2049,7 +2053,8 @@ Offset_0x00E898:
                 jmp     (DisplaySprite)                        ; Offset_0x011148
 ;-------------------------------------------------------------------------------                
 Miles_HurtStop:                                                ; Offset_0x00E8AE
-                move.w  (Miles_Level_Limits_Max_Y).w, D0             ; $FFFFEE22
+                ;move.w  (Miles_Level_Limits_Max_Y).w, D0             ; $FFFFEE22
+                move.w  (Sonic_Level_Limits_Max_Y).w, D0             ; $FFFFEE22
                 addi.w  #$00E0, D0
                 cmp.w   Obj_Y(A0), D0                                    ; $0014
                 blt     Kill_Miles                             ; Offset_0x00E904
