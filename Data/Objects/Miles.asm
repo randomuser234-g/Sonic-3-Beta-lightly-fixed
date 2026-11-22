@@ -1429,8 +1429,8 @@ Miles_LevelBoundaries:                                         ; Offset_0x00E17C
                 addi.w  #$0010, D0
                 cmp.w   D1, D0
                 bhi.s   Offset_0x00E1BA
-                ;move.w  (Sonic_Level_Limits_Max_X).w, D0             ; $FFFFEE1E
-                move.w  (Miles_Level_Limits_Max_X).w, D0             ; $FFFFEE1E
+                move.w  (Sonic_Level_Limits_Max_X).w, D0             ; $FFFFEE1E
+                ;move.w  (Miles_Level_Limits_Max_X).w, D0             ; $FFFFEE1E
                 addi.w  #$0128, D0
                 cmp.w   D1, D0
                 bls.s   Offset_0x00E1BA
