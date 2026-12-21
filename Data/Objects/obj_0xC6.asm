@@ -298,7 +298,7 @@ Offset_0x0437D8:
                 bne     Offset_0x043558
 ;-------------------------------------------------------------------------------                
 Offset_0x0437EE:                
-                move.b  #$1A, Obj_Ani_Number(A1)                         ; $0020
+                move.b  #$26, Obj_Ani_Number(A1)                         ; $0020		;was $1A, hurt pose
                 move.b  #$81, Obj_Timer(A1)                              ; $002E
                 clr.b   Obj_Control_Var_0D(A1)                           ; $003D
                 clr.w   Obj_Speed_X(A1)                                  ; $0018

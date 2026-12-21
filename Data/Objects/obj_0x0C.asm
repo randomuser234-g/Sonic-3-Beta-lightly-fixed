@@ -229,7 +229,7 @@ Offset_0x0183E0:
                 moveq   #$00, D0
                 move.b  Obj_Map_Id(A1), D0                               ; $0022
                 move.l  A2, -(A7)
-                jsr     (Load_Sonic_Dynamic_PLC_D0)            ; Offset_0x00C7F0
+                jsr     (Perform_Player_DPLC)            ; Offset_0x00C7F0	;Load_Sonic_Dynamic_PLC_D0
                 move.l  (A7)+, A2
                 rts    
 ;-------------------------------------------------------------------------------

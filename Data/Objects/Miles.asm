@@ -79,7 +79,7 @@ Offset_0x00D202:
 ;-------------------------------------------------------------------------------
 Miles_Control:                                                 ; Offset_0x00D24A
                 cmpi.w  #Miles_Alone, (Player_Selected_Flag).w  ; $0002, $FFFFFF08
-                bne.s   Miles_ControlNoDebug
+                bne.s   Offset_0x00D26A
 		tst.w	(Debug_Mode_Active).w			; is debug cheat enabled?
 		beq.s	Miles_ControlNoDebug				; if not, branch
 		btst	#4,(Control_Ports_Buffer_Data+1).w	; is button B pressed?
@@ -88,8 +88,6 @@ Miles_Control:                                                 ; Offset_0x00D24A
 		clr.b	(Control_Locked_Flag_P1).w		; unlock controls
 		rts
 Miles_ControlNoDebug: 
-                cmpa.w  #Obj_Player_One, A0                              ; $B000
-                bne.s   Offset_0x00D26A
                 move.w  (Control_Ports_Logical_Data).w, (Control_Ports_Logical_Data_2).w ; $FFFFF602, $FFFFF66A
                 tst.b   (Control_Locked_Flag_P1).w                   ; $FFFFF7CC
                 bne.s   Offset_0x00D280
@@ -2385,10 +2383,11 @@ Miles_Animate_Data:                                            ; Offset_0x00EC08
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$1F	;transform
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$20	;lying
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$21	;liedown
-                dc.w    TailsAni_Swing-Miles_Animate_Data	;$22	;s3 specific
-                dc.w    TailsAni_LetGo-Miles_Animate_Data	;$23	;s3 specific
+                dc.w    MilesAni_Swing-Miles_Animate_Data	;$22	;s3 specific
+                dc.w    MilesAni_LetGo-Miles_Animate_Data	;$23	;s3 specific
                 dc.w    Offset_0x00ED45-Miles_Animate_Data	;$24	haulass
                 dc.w    Offset_0x00ED4F-Miles_Animate_Data	;$25	fly
+                dc.w    MilesAni_Victory-Miles_Animate_Data	;$23	;s3 specific
 Offset_0x00EC4A:
                 dc.b    $FF, $10, $11, $12, $13, $14, $15, $0E
                 dc.b    $0F, $FF
@@ -2471,12 +2470,15 @@ Offset_0x00ED45:
                 dc.b    $FF, $FF
 Offset_0x00ED4F:
                 dc.b    $01, $5E, $5F, $FF, $00  
-TailsAni_Swing:
+MilesAni_Swing:
                 dc.b    $13, $85, $86, $FF, $FF, $FF, $FF, $FF
 		dc.b    $FF, $FF
-TailsAni_LetGo:
+MilesAni_LetGo:
                 dc.b    $13, $85, $86, $FF, $FF, $FF, $FF, $FF
 		dc.b    $FF, $FF
+MilesAni_Victory:
+		dc.b    $5, $3, $5, $FE, $01
+		even
 ;-------------------------------------------------------------------------------
 Load_Miles_Tails_Dynamic_PLC:                                  ; Offset_0x00ED54
                 moveq   #$00, D0

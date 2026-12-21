@@ -2603,6 +2603,7 @@ Sonic_Animate_Data:				            ; Offset_0x00C5A4
 		dc.w    Offset_0x00C75F-Sonic_Animate_Data	;$23	s3 specific animation
 		dc.w    Offset_0x00C73E-Sonic_Animate_Data	;$24	copy paste for tails haul ass
 		dc.w    Offset_0x00C73E-Sonic_Animate_Data	;$25	copy paste for tails fly
+		dc.w    SonAni_Victory-Sonic_Animate_Data	;$26
 Offset_0x00C5EC:
 		dc.b    $FF, $0F, $10, $11, $12, $13, $14, $0D
 		dc.b    $0E, $FF
@@ -2701,6 +2702,9 @@ Offset_0x00C755:
 Offset_0x00C75F:
 		dc.b    $0B, $ED, $EE, $EF, $F0, $F1, $FD, $00
 		dc.b    $00
+SonAni_Victory:
+		dc.b    $5, $2, $3, $FE, $01
+		even
 ;-------------------------------------------------------------------------------
 Super_Sonic_Animate_Data:				      ; Offset_0x00C768
 		dc.w    Offset_0x00C7A8-Super_Sonic_Animate_Data	;0
