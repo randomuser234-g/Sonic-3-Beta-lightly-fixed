@@ -1,0 +1,66 @@
+{
+    "Flex": 2,
+    "name": "",
+    "objects": [
+        {
+            "format": "Sonic 3&K.js",
+            "name": "Sonic",
+            "palettes": [
+                {
+                    "path": "Data/All/Sonic.pal",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "Data/Art/Sonic.dat",
+                "compression": "Uncompressed",
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "Data/Mappings/Sonic Maps.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": true,
+                "path": "Data/Mappings/Sonic DPLC.asm",
+                "label": ""
+            },
+            "config": {
+                "mapMacros": true,
+                "format": "sonic"
+            }
+        },
+        {
+            "format": "Sonic 3&K.js",
+            "name": "Miles",
+            "palettes": [
+                {
+                    "path": "Data/All/Sonic.pal",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "Data/Art/Miles.dat",
+                "compression": "Uncompressed",
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "Data/Mappings/Miles Maps.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": true,
+                "path": "Data/Mappings/Miles DPLC.asm",
+                "label": ""
+            },
+            "config": {
+                "mapMacros": false,
+                "format": "player"
+            }
+        }
+    ]
+}
