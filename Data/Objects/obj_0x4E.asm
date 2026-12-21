@@ -186,7 +186,7 @@ Offset_0x029DA4:
                 move.b  Offset_0x029DC6(PC, D0), Obj_Map_Id(A1)          ; $0022
                 moveq   #$00, D0
                 move.b  Obj_Map_Id(A1), D0                               ; $0022
-                jmp     (Load_Sonic_Dynamic_PLC_D0)            ; Offset_0x00C7F0  
+                jmp     (Perform_Player_DPLC)            ; Offset_0x00C7F0	;Load_Sonic_Dynamic_PLC_D0
 ;-------------------------------------------------------------------------------
 ; Offset_0x029DC4:
                 rts    
@@ -281,7 +281,7 @@ Offset_0x029EF4:
                 move.b  Offset_0x029F16(PC, D0), Obj_Map_Id(A1)          ; $0022
                 moveq   #$00, D0
                 move.b  Obj_Map_Id(A1), D0                               ; $0022
-                jmp     (Load_Sonic_Dynamic_PLC_D0)            ; Offset_0x00C7F0      
+                jmp     (Perform_Player_DPLC)            ; Offset_0x00C7F0	;Load_Sonic_Dynamic_PLC_D0
 ;-------------------------------------------------------------------------------
 ; Offset_0x029F14:
                 rts     

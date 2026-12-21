@@ -191,7 +191,7 @@ Offset_0x02A1EA:
                 move.b  Offset_0x02A20C(PC, D2), Obj_Map_Id(A1)          ; $0022
                 moveq   #$00, D0
                 move.b  Obj_Map_Id(A1), D0                               ; $0022
-                jmp     (Load_Sonic_Dynamic_PLC_D0)            ; Offset_0x00C7F0
+                jmp     (Perform_Player_DPLC)            ; Offset_0x00C7F0	;Load_Sonic_Dynamic_PLC_D0
 ;-------------------------------------------------------------------------------
 ; Offset_0x02A20A:
                 rts

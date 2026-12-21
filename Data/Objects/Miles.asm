@@ -2385,8 +2385,8 @@ Miles_Animate_Data:                                            ; Offset_0x00EC08
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$1F	;transform
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$20	;lying
                 dc.w    Offset_0x00ED31-Miles_Animate_Data	;$21	;liedown
-                dc.w    Offset_0x00EC4A-Miles_Animate_Data	;$22	;s3 specific
-                dc.w    Offset_0x00ED10-Miles_Animate_Data	;$23	;s3 specific
+                dc.w    TailsAni_Swing-Miles_Animate_Data	;$22	;s3 specific
+                dc.w    TailsAni_LetGo-Miles_Animate_Data	;$23	;s3 specific
                 dc.w    Offset_0x00ED45-Miles_Animate_Data	;$24	haulass
                 dc.w    Offset_0x00ED4F-Miles_Animate_Data	;$25	fly
 Offset_0x00EC4A:
@@ -2470,7 +2470,13 @@ Offset_0x00ED45:
                 dc.b    $FF, $32, $33, $FF, $FF, $FF, $FF, $FF
                 dc.b    $FF, $FF
 Offset_0x00ED4F:
-                dc.b    $01, $5E, $5F, $FF, $00   
+                dc.b    $01, $5E, $5F, $FF, $00  
+TailsAni_Swing:
+                dc.b    $13, $85, $86, $FF, $FF, $FF, $FF, $FF
+		dc.b    $FF, $FF
+TailsAni_LetGo:
+                dc.b    $13, $85, $86, $FF, $FF, $FF, $FF, $FF
+		dc.b    $FF, $FF
 ;-------------------------------------------------------------------------------
 Load_Miles_Tails_Dynamic_PLC:                                  ; Offset_0x00ED54
                 moveq   #$00, D0
@@ -2490,6 +2496,7 @@ Load_Miles_Tails_Dynamic_PLC:                                  ; Offset_0x00ED54
 Load_Miles_Dynamic_PLC:                                        ; Offset_0x00ED7C
                 moveq   #$00, D0
                 move.b  Obj_Map_Id(A0), D0                               ; $0022
+Load_Miles_Dynamic_PLC_D0:
                 cmp.b   (Miles_Previous_Frame).w, D0                 ; $FFFFF7DE
                 beq.s   Exit_Load_Miles_Dynamic_PLC            ; Offset_0x00EDCE
                 move.b  D0, (Miles_Previous_Frame).w                 ; $FFFFF7DE

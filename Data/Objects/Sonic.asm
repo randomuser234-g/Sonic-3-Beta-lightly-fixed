@@ -2793,6 +2793,14 @@ Loop_Load_Sonic_Art:				           ; Offset_0x00C810
 		dbra    D5, Loop_Load_Sonic_Art		; Offset_0x00C810
 Offset_0x00C83C:
 		rts 
+Perform_Player_DPLC:
+		tst.b	character_id(a1)
+		beq.s	Load_Sonic_Dynamic_PLC_D0
+		cmpi.b	#1,character_id(a1)
+		beq.w	Load_Miles_Dynamic_PLC_D0
+		bra.s	Load_Sonic_Dynamic_PLC_D0		;Knuckles_Load_PLC2
+; End of function Perform_Player_DPLC
+
 ;-------------------------------------------------------------------------------  
 Sonic_Or_Knuckles_Animate_Sprite_2P:		           ; Offset_0x00C83E
 		lea     (Sonic_2P_AnimateData), A1             ; Offset_0x00CA8C
@@ -3167,7 +3175,8 @@ Offset_0x00CBE0:
 		jsr     (DMA_68KtoVRAM)		        ; Offset_0x0012FC
 		dbra    D5, Offset_0x00CBE0
 Offset_0x00CC08:
-		rts																				        
+		rts																			
+
 ;===============================================================================
 ; Objeto Sonic
 ; <<<-  
