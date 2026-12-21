@@ -1127,10 +1127,10 @@ Sonic_Boundary_Bottom:
                 beq.s   Sonic_MarbleGarden                     ; Offset_0x004BC2
 		jmp	(Kill_Player).l
 Sonic_MarbleGarden:
-		jsr	Offset_0x004844		;MGZ2 boss function
+		bsr.w	Offset_0x004844		;MGZ2 boss function
 		movem.l	d0-a6,-(sp)		;back up registers
 		lea	(Obj_Player_Two).w,a0	;p2
-		jsr	Offset_0x004844
+		bsr.w	Offset_0x004844
 		movem.l	(sp)+,d0-a6		;restore
 		rts
 ; ===========================================================================
