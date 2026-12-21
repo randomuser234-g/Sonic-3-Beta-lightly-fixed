@@ -78,7 +78,7 @@ Offset_0x00D202:
                 move.w  A0, (Obj_Miles_Tails_RAM+Obj_Control_Var_00).w ; $FFFFCC3A
 ;-------------------------------------------------------------------------------
 Miles_Control:                                                 ; Offset_0x00D24A
-                cmpi.w  #Miles_Alone, (Player_Selected_Flag).w  ; $0002, $FFFFFF08
+                cmpa.w  #Obj_Player_One, A0                              ; $B000
                 bne.s   Offset_0x00D26A
 		tst.w	(Debug_Mode_Active).w			; is debug cheat enabled?
 		beq.s	Miles_ControlNoDebug				; if not, branch
