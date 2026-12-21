@@ -353,8 +353,7 @@ Offset_0x00ADFC:
 		move.w	#-$1000,Obj_Speed_Y(a0)			; limit upward y velocity exiting the water
 
 Offset_0x00AE28:
-		move.w	#Water_Splash_Sfx,d0
-		jmp	(Play_Music).l
+		rts						;originally water splash sfx
 ; End of subroutine Sonic_Water
 
 ; ===========================================================================
@@ -1124,7 +1123,16 @@ Sonic_Boundary_CheckBottom:
 ; ---------------------------------------------------------------------------
 ; Offset_0x00B598:
 Sonic_Boundary_Bottom:
+                cmpi.w  #MGz_Act_2,(Current_Zone).w
+                beq.s   Sonic_MarbleGarden                     ; Offset_0x004BC2
 		jmp	(Kill_Player).l
+Sonic_MarbleGarden:
+		bsr.w	Offset_0x004844		;MGZ2 boss function
+		movem.l	d0-a6,-(sp)		;back up registers
+		lea	(Obj_Player_Two).w,a0	;p2
+		bsr.w	Offset_0x004844
+		movem.l	(sp)+,d0-a6		;restore
+		rts
 ; ===========================================================================
 ; Offset_0x00B59E:
 Sonic_Boundary_Sides:
@@ -1141,25 +1149,36 @@ Sonic_Boundary_Sides:
 ; ---------------------------------------------------------------------------
 
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
+;ducking changed to final s3
 ; Offset_0x00B5B6:
 Sonic_Roll:
 		tst.b	Obj_Player_Status(a0)
 		bmi.s	Sonic_NoRoll
+
+		move.b	(Control_Ports_Logical_Data).w,d0 
+		andi.b	#$C,d0					; is left/right being pressed?
+		bne.s	Sonic_NoRoll				; if yes, branch
+		btst	#1,(Control_Ports_Logical_Data).w	; is down being pressed?
+		beq.s	Sonic_ChkWalk				; if not, branch
+
 		move.w	Obj_Inertia(a0),d0
 		bpl.s	Offset_0x00B5C4
 		neg.w	d0
 
 Offset_0x00B5C4:
-		cmpi.w	#$80,d0					; is Sonic moving at $80 speed or faster?
-		bcs.s	Sonic_NoRoll				; if not, branch
-		move.b	(Control_Ports_Logical_Data).w,d0 
-		andi.b	#$C,d0					; is left/right being pressed?
-		bne.s	Sonic_NoRoll				; if yes, branch
-		btst	#1,(Control_Ports_Logical_Data).w	; is down being pressed?
-		bne.s	Sonic_ChkRoll				; if yes, branch
+		cmpi.w	#$100,d0					; is Sonic moving at $100 speed or faster?
+		bhs.s	Sonic_ChkRoll				; if yes, branch
+		btst	#3,Obj_Player_Status(a0)
+		bne.s	Sonic_NoRoll
+		move.b	#8, Obj_Ani_Number(a0)	; "duck" animation
 ; Offset_0x00B5DC:
 Sonic_NoRoll:
+		rts
+; ---------------------------------------------------------------------------
+Sonic_ChkWalk:
+	cmpi.b	#8, Obj_Ani_Number(a0)	; check if "duck" animation
+	bne.s	Sonic_NoRoll			;if yes, branch
+	move.b	#0, Obj_Ani_Number(a0)	; use "walking" animation
 		rts
 ; ---------------------------------------------------------------------------
 ; Offset_0x00B5DE:
@@ -1325,6 +1344,7 @@ Sonic_CheckGoSuper:
 		move.b	#1,(Super_Sonic_Palette_Status).w
 		move.b	#$F,(Super_Sonic_Palette_Timer).w
 		move.b	#1,(Super_Sonic_flag).w
+		move.b	#$81,Obj_Player_Control(a0)
 		move.b	#$1F,Obj_Ani_Number(a0)
 		move.l	#Obj_Super_Sonic_Stars,(Obj_Super_Sonic_Stars_RAM).w
 		move.w	#$A00,(a4)
@@ -1332,7 +1352,9 @@ Sonic_CheckGoSuper:
 		move.w	#$100,Deceleration(a4)
 		move.b	#$0,Obj_P_Invcbility_Time(a0)
 		bset	#1,Obj_Player_Status(a0)
-		move.w	#44,d0
+		;move.w	#Super_Form_Change_Sfx,d0
+		;jsr	(Play_Music).l
+		moveq	#Invincibility_Snd,d0
 		jmp	(Play_Music).l
 
 Offset_0x00B7B6:
@@ -1342,6 +1364,8 @@ Offset_0x00B7B6:
 ; ---------------------------------------------------------------------------
 ; Offset_0x00B7B8:
 Sonic_ThrowRings:
+		tst.b	(Super_Sonic_flag).w
+		ble.w	Offset_0x00B726
 		
 ; ---------------------------------------------------------------------------
 ; An unused ability that lets Sonic shoot rings while jumping; the rings were
@@ -2042,7 +2066,16 @@ Offset_0x00BF6A:
 Sonic_ResetOnFloor:
 		cmpi.l	#Obj_Miles,(a0)
 		beq.w	Miles_ResetOnFloor
-
+		cmpi.b	#1,(Tails_Carry_Sonic).w
+		bne.s	Sonic_NotFlying
+		bsr.s	Sonic_ForceLetGo
+		bra.s	Sonic_NotFlying
+Sonic_ForceLetGo:
+		clr.b	object_control(a0)
+		bset	#1,Obj_Status(a0)
+		move.b	#0,(Tails_Carry_Sonic).w
+		rts
+Sonic_NotFlying:		
 		move.b	Obj_Height_2(a0),d0
 		move.b	Obj_Height_3(a0),Obj_Height_2(a0)
 		move.b	Obj_Width_3(a0),Obj_Width_2(a0)
@@ -2148,7 +2181,12 @@ Offset_0x00C0EC:
 		rts
 ;-------------------------------------------------------------------------------		
 Kill_Sonic:						    ; Offset_0x00C0EE
-		jmp     (Kill_Player)		          ; Offset_0x00A4A4		
+		cmpi.w  #MGz_Act_2,(Current_Zone).w
+                beq.s   Sonic_MarbleGarden2                     ; Offset_0x004BC2
+                jmp     (Kill_Player)                          ; Offset_0x00A4A4
+Sonic_MarbleGarden2:
+		jsr	Offset_0x004844
+		rts	
 ;-------------------------------------------------------------------------------
 Sonic_Death:						   ; Offset_0x00C0F4
 		tst.w   (Debug_Mode_Active).w		        ; $FFFFFFFA
@@ -2527,42 +2565,45 @@ Offset_0x00C58E:
 		bra     Offset_0x00C33A      
 ;-------------------------------------------------------------------------------
 Sonic_Animate_Data:				            ; Offset_0x00C5A4
-		dc.w    Offset_0x00C5EC-Sonic_Animate_Data
-		dc.w    Offset_0x00C5F6-Sonic_Animate_Data
-		dc.w    Offset_0x00C600-Sonic_Animate_Data
-		dc.w    Offset_0x00C60A-Sonic_Animate_Data
-		dc.w    Offset_0x00C614-Sonic_Animate_Data
-		dc.w    Offset_0x00C61E-Sonic_Animate_Data
-		dc.w    Offset_0x00C6D4-Sonic_Animate_Data
-		dc.w    Offset_0x00C6DA-Sonic_Animate_Data
-		dc.w    Offset_0x00C6DF-Sonic_Animate_Data
-		dc.w    Offset_0x00C6E4-Sonic_Animate_Data
-		dc.w    Offset_0x00C6F0-Sonic_Animate_Data
-		dc.w    Offset_0x00C6F4-Sonic_Animate_Data
-		dc.w    Offset_0x00C6F8-Sonic_Animate_Data
-		dc.w    Offset_0x00C6FE-Sonic_Animate_Data
-		dc.w    Offset_0x00C705-Sonic_Animate_Data
-		dc.w    Offset_0x00C709-Sonic_Animate_Data
-		dc.w    Offset_0x00C710-Sonic_Animate_Data
-		dc.w    Offset_0x00C714-Sonic_Animate_Data
-		dc.w    Offset_0x00C718-Sonic_Animate_Data
-		dc.w    Offset_0x00C71E-Sonic_Animate_Data
-		dc.w    Offset_0x00C723-Sonic_Animate_Data
-		dc.w    Offset_0x00C727-Sonic_Animate_Data
-		dc.w    Offset_0x00C72E-Sonic_Animate_Data
-		dc.w    Offset_0x00C731-Sonic_Animate_Data
-		dc.w    Offset_0x00C734-Sonic_Animate_Data
-		dc.w    Offset_0x00C737-Sonic_Animate_Data
-		dc.w    Offset_0x00C737-Sonic_Animate_Data
-		dc.w    Offset_0x00C73A-Sonic_Animate_Data
-		dc.w    Offset_0x00C73E-Sonic_Animate_Data
-		dc.w    Offset_0x00C741-Sonic_Animate_Data
-		dc.w    Offset_0x00C745-Sonic_Animate_Data
-		dc.w    Offset_0x00C7D9-Sonic_Animate_Data
-		dc.w    Offset_0x00C74D-Sonic_Animate_Data
-		dc.w    Offset_0x00C751-Sonic_Animate_Data
-		dc.w    Offset_0x00C755-Sonic_Animate_Data
-		dc.w    Offset_0x00C75F-Sonic_Animate_Data
+		dc.w    Offset_0x00C5EC-Sonic_Animate_Data	;$00
+		dc.w    Offset_0x00C5F6-Sonic_Animate_Data	;$01
+		dc.w    Offset_0x00C600-Sonic_Animate_Data	;$02
+		dc.w    Offset_0x00C60A-Sonic_Animate_Data	;$03
+		dc.w    Offset_0x00C614-Sonic_Animate_Data	;$04
+		dc.w    Offset_0x00C61E-Sonic_Animate_Data	;$05
+		dc.w    Offset_0x00C6D4-Sonic_Animate_Data	;$06
+		dc.w    Offset_0x00C6DA-Sonic_Animate_Data	;$07
+		dc.w    Offset_0x00C6DF-Sonic_Animate_Data	;$08
+		dc.w    Offset_0x00C6E4-Sonic_Animate_Data	;$09
+		dc.w    Offset_0x00C6F0-Sonic_Animate_Data	;$0A
+		dc.w    Offset_0x00C6F4-Sonic_Animate_Data	;$0B
+		dc.w    Offset_0x00C6F8-Sonic_Animate_Data	;$0C
+		dc.w    Offset_0x00C6FE-Sonic_Animate_Data	;$0D
+		dc.w    Offset_0x00C705-Sonic_Animate_Data	;$0E
+		dc.w    Offset_0x00C709-Sonic_Animate_Data	;$0F
+		dc.w    Offset_0x00C710-Sonic_Animate_Data	;$10
+		dc.w    Offset_0x00C714-Sonic_Animate_Data	;$11
+		dc.w    Offset_0x00C718-Sonic_Animate_Data	;$12
+		dc.w    Offset_0x00C71E-Sonic_Animate_Data	;$13
+		dc.w    Offset_0x00C723-Sonic_Animate_Data	;$14
+		dc.w    Offset_0x00C727-Sonic_Animate_Data	;$15
+		dc.w    Offset_0x00C72E-Sonic_Animate_Data	;$16
+		dc.w    Offset_0x00C731-Sonic_Animate_Data	;$17
+		dc.w    Offset_0x00C734-Sonic_Animate_Data	;$18
+		dc.w    Offset_0x00C737-Sonic_Animate_Data	;$19
+		dc.w    Offset_0x00C737-Sonic_Animate_Data	;$1A
+		dc.w    Offset_0x00C73A-Sonic_Animate_Data	;$1B
+		dc.w    Offset_0x00C73E-Sonic_Animate_Data	;$1C
+		dc.w    Offset_0x00C741-Sonic_Animate_Data	;$1D
+		dc.w    Offset_0x00C745-Sonic_Animate_Data	;$1E
+		dc.w    Offset_0x00C7D9-Sonic_Animate_Data	;$1F
+		dc.w    Offset_0x00C74D-Sonic_Animate_Data	;$20
+		dc.w    Offset_0x00C751-Sonic_Animate_Data	;$21
+		dc.w    Offset_0x00C755-Sonic_Animate_Data	;$22	s3 specific animation
+		dc.w    Offset_0x00C75F-Sonic_Animate_Data	;$23	s3 specific animation
+		dc.w    Offset_0x00C73E-Sonic_Animate_Data	;$24	copy paste for tails haul ass
+		dc.w    Offset_0x00C73E-Sonic_Animate_Data	;$25	copy paste for tails fly
+		dc.w    SonAni_Victory-Sonic_Animate_Data	;$26
 Offset_0x00C5EC:
 		dc.b    $FF, $0F, $10, $11, $12, $13, $14, $0D
 		dc.b    $0E, $FF
@@ -2661,40 +2702,49 @@ Offset_0x00C755:
 Offset_0x00C75F:
 		dc.b    $0B, $ED, $EE, $EF, $F0, $F1, $FD, $00
 		dc.b    $00
+SonAni_Victory:
+		dc.b    $5, $2, $3, $FE, $01
+		even
 ;-------------------------------------------------------------------------------
 Super_Sonic_Animate_Data:				      ; Offset_0x00C768
-		dc.w    Offset_0x00C7A8-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C7B2-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C600-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C60A-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C7BC-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C7C6-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C7CC-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C6DA-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C7D6-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C6E4-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C6F0-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C6F4-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C6F8-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C6FE-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C705-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C709-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C710-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C714-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C718-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C71E-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C723-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C727-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C72E-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C731-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C734-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C737-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C737-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C73A-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C73E-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C741-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C745-Super_Sonic_Animate_Data
-		dc.w    Offset_0x00C7D9-Super_Sonic_Animate_Data
+		dc.w    Offset_0x00C7A8-Super_Sonic_Animate_Data	;0
+		dc.w    Offset_0x00C7B2-Super_Sonic_Animate_Data	;1
+		dc.w    Offset_0x00C600-Super_Sonic_Animate_Data	;2
+		dc.w    Offset_0x00C60A-Super_Sonic_Animate_Data	;3
+		dc.w    Offset_0x00C7BC-Super_Sonic_Animate_Data	;4
+		dc.w    Offset_0x00C7C6-Super_Sonic_Animate_Data	;5
+		dc.w    Offset_0x00C7CC-Super_Sonic_Animate_Data	;6
+		dc.w    Offset_0x00C6DA-Super_Sonic_Animate_Data	;7
+		dc.w    Offset_0x00C7D6-Super_Sonic_Animate_Data	;8
+		dc.w    Offset_0x00C6E4-Super_Sonic_Animate_Data	;9
+		dc.w    Offset_0x00C6F0-Super_Sonic_Animate_Data	;A
+		dc.w    Offset_0x00C6F4-Super_Sonic_Animate_Data	;B
+		dc.w    Offset_0x00C6F8-Super_Sonic_Animate_Data	;C
+		dc.w    Offset_0x00C6FE-Super_Sonic_Animate_Data	;D
+		dc.w    Offset_0x00C705-Super_Sonic_Animate_Data	;E
+		dc.w    Offset_0x00C709-Super_Sonic_Animate_Data	;F
+		dc.w    Offset_0x00C710-Super_Sonic_Animate_Data	;10
+		dc.w    Offset_0x00C714-Super_Sonic_Animate_Data	;11
+		dc.w    Offset_0x00C718-Super_Sonic_Animate_Data	;12
+		dc.w    Offset_0x00C71E-Super_Sonic_Animate_Data	;13
+		dc.w    Offset_0x00C723-Super_Sonic_Animate_Data	;14
+		dc.w    Offset_0x00C727-Super_Sonic_Animate_Data	;15
+		dc.w    Offset_0x00C72E-Super_Sonic_Animate_Data	;16
+		dc.w    Offset_0x00C731-Super_Sonic_Animate_Data	;17
+		dc.w    Offset_0x00C734-Super_Sonic_Animate_Data	;18
+		dc.w    Offset_0x00C737-Super_Sonic_Animate_Data	;19
+		dc.w    Offset_0x00C737-Super_Sonic_Animate_Data	;1A
+		dc.w    Offset_0x00C73A-Super_Sonic_Animate_Data	;1B
+		dc.w    Offset_0x00C73E-Super_Sonic_Animate_Data	;1C
+		dc.w    Offset_0x00C741-Super_Sonic_Animate_Data	;1D
+		dc.w    Offset_0x00C745-Super_Sonic_Animate_Data	;1E
+		dc.w    Offset_0x00C7D9-Super_Sonic_Animate_Data	;1F
+		dc.w    Offset_0x00C74D-Sonic_Animate_Data		;$20	;lying
+		dc.w    Offset_0x00C751-Sonic_Animate_Data		;$21	;lie down
+		dc.w    Offset_0x00C755-Sonic_Animate_Data		;$22	s3 specific animation
+		dc.w    Offset_0x00C75F-Sonic_Animate_Data		;$23	s3 specific animation
+		dc.w    Offset_0x00C73E-Super_Sonic_Animate_Data	;$24	copy paste for tails haul ass
+		dc.w    Offset_0x00C73E-Super_Sonic_Animate_Data	;$25	copy paste for tails fly
 Offset_0x00C7A8:
 		dc.b    $FF, $77, $78, $79, $7A, $7B, $7C, $75
 		dc.b    $76, $FF
@@ -2747,6 +2797,14 @@ Loop_Load_Sonic_Art:				           ; Offset_0x00C810
 		dbra    D5, Loop_Load_Sonic_Art		; Offset_0x00C810
 Offset_0x00C83C:
 		rts 
+Perform_Player_DPLC:
+		tst.b	character_id(a1)
+		beq.s	Load_Sonic_Dynamic_PLC_D0
+		cmpi.b	#1,character_id(a1)
+		beq.w	Load_Miles_Dynamic_PLC_D0
+		bra.s	Load_Sonic_Dynamic_PLC_D0		;Knuckles_Load_PLC2
+; End of function Perform_Player_DPLC
+
 ;-------------------------------------------------------------------------------  
 Sonic_Or_Knuckles_Animate_Sprite_2P:		           ; Offset_0x00C83E
 		lea     (Sonic_2P_AnimateData), A1             ; Offset_0x00CA8C
@@ -3121,7 +3179,8 @@ Offset_0x00CBE0:
 		jsr     (DMA_68KtoVRAM)		        ; Offset_0x0012FC
 		dbra    D5, Offset_0x00CBE0
 Offset_0x00CC08:
-		rts																				        
+		rts																			
+
 ;===============================================================================
 ; Objeto Sonic
 ; <<<-  
