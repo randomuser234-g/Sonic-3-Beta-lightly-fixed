@@ -6060,14 +6060,14 @@ Level_Order:
 		;full zone order is not accounted for due to space concerns at the time
 		dc.w    Reset_Game					; from MVZ1	
 		dc.w    Reset_Game					; from MVZ2
-		dc.w    Reset_Game					; from SZ1
-		dc.w    Reset_Game					; from SZ2
-		dc.w    Reset_Game					; from LRZ1
-		dc.w    Reset_Game					; from LRZ2
-		dc.w    Reset_Game					; from SSZ1
-		dc.w    Reset_Game					; from SSZ2
-		dc.w    Reset_Game					; from DEZ1
-		dc.w    Reset_Game					; from DEZ2
+;		dc.w    Reset_Game					; from SZ1
+;		dc.w    Reset_Game					; from SZ2
+;		dc.w    Reset_Game					; from LRZ1
+;		dc.w    Reset_Game					; from LRZ2
+;		dc.w    Reset_Game					; from SSZ1
+;		dc.w    Reset_Game					; from SSZ2
+;		dc.w    Reset_Game					; from DEZ1
+;		dc.w    Reset_Game					; from DEZ2
 ;		dc.w    Reset_Game					; from DDZ1
 ;		dc.w    Reset_Game					; from DDZ2
 ;		dc.w    Reset_Game					; from ID 0D 1
@@ -6465,8 +6465,7 @@ Offset_0x0054D8:
                 ;bsr     Play_Music                             ; Offset_0x001176
                 ;bra     Offset_0x00549C				;originally 549C
 Offset_0x0054EA:
-		jsr	Load_Selected_Level_2P
-                rts
+		jmp	Load_Selected_Level_2P
 ;-------------------------------------------------------------------------------
 Load_Selected_Level_2P:                                        ; Offset_0x0054F2
                 moveq   #$00, D0
@@ -7172,7 +7171,7 @@ Offset_0x005D78:
                 move.w  D0, (Level_Select_Menu_Cursor).w             ; $FFFFFF82
 Offset_0x005D8E:
                 bra.s   Offset_0x005DB0  
-                rts
+                ;rts
 ;-------------------------------------------------------------------------------
 Menu_Left_Right_Select:                                        ; Offset_0x005D92
                 dc.b    $12, $13, $14, $15, $16, $17, $18, $19
