@@ -33,8 +33,7 @@ Obj8B_Main:
 	btst	#0,(Control_Ports_Buffer_Data+1).w	;press up?
 	bne.s	Obi8B_ButtonUpPressed				;if yes, move selection
 	btst	#0,(Control_Ports_Buffer_Data+$0003).w		;controller 2 variant
-	bne.s	Obi8B_ButtonUpPressed
-	bra.s	Obi8B_ButtonUpNotPressed
+	beq.s	Obi8B_ButtonUpNotPressed
 Obi8B_ButtonUpPressed:
 	move.w	#Switch_Blip_Sfx,d0 ; selection blip sound
 	jsr	Play_Music
@@ -48,8 +47,7 @@ Obi8B_ButtonUpNotPressed:
 	btst	#1,(Control_Ports_Buffer_Data+1).w	;press down?
 	bne.s	Obi8B_ButtonDownPressed				;if yes, move selection
 	btst	#1,(Control_Ports_Buffer_Data+$0003).w
-	bne.s	Obi8B_ButtonDownPressed
-	bra.s	Obi8B_ButtonDownNotPressed
+	beq.s	Obi8B_ButtonDownNotPressed
 Obi8B_ButtonDownPressed:
 	move.w	#Switch_Blip_Sfx,d0 ; selection blip sound
 	jsr	Play_Music
