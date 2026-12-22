@@ -247,6 +247,7 @@ Endless_Mine_Snd         equ $0024
 Title_Screen_Snd         equ $0025
 Game_Over_Time_Over_Snd  equ $0027 
 Continue_Snd             equ $0028
+Got_Through_Act_Snd	 equ $0029 
 Extra_Life_Snd           equ $002A
 Got_Emerald_Snd          equ $002B
 Invincibility_Snd        equ $002C

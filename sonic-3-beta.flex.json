@@ -4,6 +4,36 @@
     "objects": [
         {
             "format": "Sonic 3&K.js",
+            "name": "Invincibility",
+            "palettes": [
+                {
+                    "path": "Data/All/Sonic.pal",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "Data/Art/Invcblty.dat",
+                "compression": "Uncompressed",
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "Data/Mappings/Invincibility Mappings.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "Data/Mappings/Invincibility DPLC.asm",
+                "label": "Invincibility_Dyn_Script"
+            },
+            "config": {
+                "mapMacros": false,
+                "format": "object"
+            }
+        },
+        {
+            "format": "Sonic 3&K.js",
             "name": "Sonic",
             "palettes": [
                 {
