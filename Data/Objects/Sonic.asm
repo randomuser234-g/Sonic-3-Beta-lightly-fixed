@@ -691,7 +691,7 @@ Offset_0x00B188:
 ; moves the screen back to its normal position after looking up or down
 ; Offset_0x00B1B2:
 Sonic_ResetScr:
-		move.b	#0,Obj_Look_Up_Down_Time(a0)
+		clr.b	Obj_Look_Up_Down_Time(a0)
 ; Offset_0x00B1B8:
 Sonic_ResetScr_Part2:
 		cmpi.w	#$60,(a5)				; is screen in its default position?
@@ -782,7 +782,7 @@ Offset_0x00B23C:
 		cmpi.b	#$80,d0
 		beq.s	Offset_0x00B280
 		add.w	d1,Obj_Speed_X(a0)
-		move.w	#0,Obj_Inertia(a0)
+		clr.w	Obj_Inertia(a0)
 		btst	#0,Obj_Status(a0)
 		bne.s	Offset_0x00B27E
 		bset	#5,Obj_Status(a0)
@@ -798,7 +798,7 @@ Offset_0x00B280:
 
 Offset_0x00B286:
 		sub.w	d1,Obj_Speed_X(a0)
-		move.w	#0,Obj_Inertia(a0)
+		clr.w	Obj_Inertia(a0)
 		btst	#0,Obj_Status(a0)
 		beq.s	Offset_0x00B27E
 		bset	#5,Obj_Status(a0)
@@ -1137,9 +1137,9 @@ Sonic_MarbleGarden:
 ; Offset_0x00B59E:
 Sonic_Boundary_Sides:
 		move.w	d0,Obj_X(a0)
-		move.w	#0,Obj_Sub_X(a0)
-		move.w	#0,Obj_Speed_X(a0)
-		move.w	#0,Obj_Inertia(a0)
+		clr.w	Obj_Sub_X(a0)
+		clr.w	Obj_Speed_X(a0)
+		clr.w	Obj_Inertia(a0)
 		bra.s	Sonic_Boundary_CheckBottom
 ; End of function Sonic_LevelBoundaries
 
@@ -1384,13 +1384,13 @@ Sonic_ThrowRings:
 		bne.w	@skip
 		bsr.w	Obj_ThrownRing
 		move.w	#$800,Obj_Speed_X(a1)
-		move.w	#0,Obj_Speed_Y(a1)
+		clr.w	Obj_Speed_Y(a1)
 		add.w	d2,Obj_Speed_X(a1)
 		bsr.w	AllocateObject
 		bne.w	@skip
 		bsr.w	Obj_ThrownRing
 		move.w	#-$800,Obj_Speed_X(a1)
-		move.w	#0,Obj_Speed_Y(a1)
+		clr.w	Obj_Speed_Y(a1)
 		add.w	d2,Obj_Speed_X(a1)
 ; Offset_0x00B80C:
 @skip:
@@ -1419,7 +1419,7 @@ Sonic_ThrowRings:
 		neg.w	Obj_Speed_X(a1)
 
 Offset_0x00B866:
-		move.w	#0,Obj_Speed_Y(a1)
+		clr.w	Obj_Speed_Y(a1)
 		add.w	d2,Obj_Speed_X(a1)
 
 Offset_0x00B870:
@@ -1435,7 +1435,7 @@ Offset_0x00B870:
 		add.w	d0,Obj_Y(a0)
 
 Offset_0x00B89E:
-		move.w	#0,Obj_Speed_Y(a0)
+		clr.w	Obj_Speed_Y(a0)
 		move.w	#$200,d0
 		btst	#0,Obj_Status(a0)
 		bne.s	Offset_0x00B8B2
@@ -1493,7 +1493,7 @@ Sonic_HyperDash:
 @applySpeeds:
 		move.w	d0,Obj_Speed_X(a0)
 		move.w	d0,Obj_Inertia(a0)
-		move.w	#0,Obj_Speed_Y(a0)
+		clr.w	Obj_Speed_Y(a0)
 		lea	(Camera_X_Scroll_Delay).w,a1
 		cmpa.w	#Obj_Player_One,a0
 		beq.s	@notPlayerTwoAgain
@@ -1659,7 +1659,7 @@ Sonic_CheckSpindash:
 		jsr	(Play_Music).l
 		addq.l	#4,sp
 		move.b	#1,Obj_Player_Spdsh_Flag(a0)
-		move.w	#0,Obj_Player_Spdsh_Cnt(a0)
+		clr.w	Obj_Player_Spdsh_Cnt(a0)
 		cmpi.b	#$C,Obj_Subtype(a0)			; if he's drowning, branch to not make dust
 		bcs.s	Offset_0x00BB20
 		move.b	#2,Obj_Ani_Number(a6)
@@ -2073,7 +2073,7 @@ Sonic_ResetOnFloor:
 Sonic_ForceLetGo:
 		clr.b	object_control(a0)
 		bset	#1,Obj_Status(a0)
-		move.b	#0,(Tails_Carry_Sonic).w
+		clr.b	(Tails_Carry_Sonic).w
 		rts
 Sonic_NotFlying:		
 		move.b	Obj_Height_2(a0),d0
@@ -2091,12 +2091,12 @@ Sonic_ResetOnFloor_Part2:
 		bclr	#1,Obj_Status(a0)
 		bclr	#5,Obj_Status(a0)
 		bclr	#4,Obj_Status(a0)
-		move.b	#0,Obj_Player_Jump(a0)
-		move.w	#0,(Enemy_Hit_Chain_Count).w
-		move.b	#0,Obj_Flip_Angle(a0)
-		move.b	#0,Obj_Player_Flip_Flag(a0)
-		move.b	#0,Obj_P_Flips_Remaining(a0)
-		move.b	#0,Obj_Look_Up_Down_Time(a0)
+		clr.b	Obj_Player_Jump(a0)
+		clr.w	(Enemy_Hit_Chain_Count).w
+		clr.b	Obj_Flip_Angle(a0)
+		clr.b	Obj_Player_Flip_Flag(a0)
+		clr.b	Obj_P_Flips_Remaining(a0)
+		clr.b	Obj_Look_Up_Down_Time(a0)
 		cmpi.b	#$14,Obj_Ani_Number(a0)
 		bne.s	Sonic_ResetOnFloor_Part3
 		move.b	#0,Obj_Ani_Number(a0)
