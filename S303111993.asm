@@ -11182,42 +11182,8 @@ Offset_0x00FCF4:
                 dc.w    $000B, $1014, $FFE8
                 dc.w    $000B, $1814, $0000
 ;-------------------------------------------------------------------------------
-Invincibility_Mappings:                                        ; Offset_0x00FD0E
-                dc.w    Offset_0x00FD20-Invincibility_Mappings
-                dc.w    Offset_0x00FD22-Invincibility_Mappings
-                dc.w    Offset_0x00FD2A-Invincibility_Mappings
-                dc.w    Offset_0x00FD32-Invincibility_Mappings
-                dc.w    Offset_0x00FD3A-Invincibility_Mappings
-                dc.w    Offset_0x00FD42-Invincibility_Mappings
-                dc.w    Offset_0x00FD4A-Invincibility_Mappings
-                dc.w    Offset_0x00FD52-Invincibility_Mappings
-                dc.w    Offset_0x00FD5A-Invincibility_Mappings
-Offset_0x00FD20:
-                dc.w    $0000
-Offset_0x00FD22:
-                dc.w    $0001
-                dc.w    $F801, $0000, $FFFC
-Offset_0x00FD2A:
-                dc.w    $0001
-                dc.w    $F801, $0002, $FFFC
-Offset_0x00FD32:
-                dc.w    $0001
-                dc.w    $F801, $0004, $FFFC
-Offset_0x00FD3A:
-                dc.w    $0001
-                dc.w    $F801, $0006, $FFFC
-Offset_0x00FD42:
-                dc.w    $0001
-                dc.w    $F801, $0008, $FFFC
-Offset_0x00FD4A:
-                dc.w    $0001
-                dc.w    $F805, $000A, $FFF8
-Offset_0x00FD52:
-                dc.w    $0001
-                dc.w    $F805, $000E, $FFF8
-Offset_0x00FD5A:
-                dc.w    $0001
-                dc.w    $F00F, $0012, $FFF0
+;Invincibility_Mappings:                                        ; Offset_0x00FD0E
+		include 'data\mappings\invincibility mappings.asm'
 ;-------------------------------------------------------------------------------
 Obj_Dust_Water_Splash:                                         ; Offset_0x00FD62
                 include 'data\objects\dustwtrs.asm'
