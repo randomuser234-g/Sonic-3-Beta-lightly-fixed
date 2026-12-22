@@ -74,12 +74,14 @@ LevelResults_RingBonus:
 		mulu.w	#10,d0
 		move.w	d0,(Level_Results_Ring_Bonus).w
 		clr.w	(Level_Results_Total_Bonus).w
-		move.w	#$96,Obj_Timer(a0)
+		move.w	#$6*60,Obj_Timer(a0)			;change from $96 to final s3 timer
 		move.w	#$C,Obj_Control_Var_00(a0)
 		move.b	#$1E,(Obj_Player_One+Obj_Subtype).w
 		move.b	#$1E,(Obj_Player_Two+Obj_Subtype).w
 		addq.b	#2,Obj_Routine(a0)
-		rts     
+		move.w	#Got_Through_Act_Snd,d0			;play end of zone music
+		jmp	(Play_Music).l
+		;rts     
 ; ===========================================================================
 ; Offset_0x0248B4:
 LevelResults_Main:
@@ -107,8 +109,6 @@ LevelResults_MakeObject:
 		jsr	(AllocateObject_Immediate).l
 		dbne	d1,LevelResults_MakeObject
 		addq.b	#2,Obj_Routine(a0)
-		move.w	#41,d0
-		jmp	(Play_Music).l
 
 Offset_0x02490C:
 		rts             
@@ -181,7 +181,7 @@ LevelResults_LoadAct2:
 		move.l	#Obj_TitleCard,(a0)
 		clr.b	Obj_Routine(A0)
 		st	Obj_Control_Var_0E(a0)
-		jmp	Level_Load_Music
+		rts
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------

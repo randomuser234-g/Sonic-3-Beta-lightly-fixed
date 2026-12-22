@@ -3,6 +3,11 @@
 ; ->>>     
 ;===============================================================================                   
 ; Offset_0x00F9FA:
+		move.l	#Art_Invincibility,d1
+                move.w  #$F380,d2                   ; $0040	ArtTile_Shield
+		move.w	#$200,d3
+                jsr     (DMA_68KtoVRAM).l                        ; Offset_0x0012FC
+
                 moveq   #$00, D0
                 move.b  Obj_Routine(A0), D0                              ; $0005
                 move.w  Offset_0x00FA08(PC, D0), D1

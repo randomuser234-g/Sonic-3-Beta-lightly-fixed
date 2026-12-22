@@ -37,7 +37,7 @@ Sonic_Init:
 		move.b	#$18,Obj_Width(a0)
 		move.b	#$18,Obj_Height(a0)
 		move.b	#4,Obj_Flags(a0)
-		move.b	#0,Obj_Player_Selected(a0)
+		clr.b	Obj_Player_Selected(a0)
 		move.w	#$600,(a4)
 		move.w	#$C,Acceleration(a4)
 		move.w	#$80,Deceleration(a4)
@@ -52,7 +52,7 @@ Sonic_Init:
 		move.w	Obj_Player_Top_Solid(a0),(Saved_Top_Solid_P1).w
 
 Sonic_Init_Continued:
-		move.b	#0,Obj_P_Flips_Remaining(a0)
+		clr.b	Obj_P_Flips_Remaining(a0)
 		move.b	#4,Obj_Player_Flip_Speed(a0)
 		move.b	#$1E,Obj_Subtype(a0)
 		subi.w	#$20,Obj_X(a0)
@@ -60,8 +60,8 @@ Sonic_Init_Continued:
 		bsr.w	Reset_Player_Position_Array
 		addi.w	#$20,Obj_X(a0)
 		subi.w	#4,Obj_Y(a0)
-		move.w	#0,(Dropdash_flag).w
-		move.b	#0,(Super_Sonic_flag).w		
+		clr.w	(Dropdash_flag).w
+		clr.b	(Super_Sonic_flag).w		
 		cmpi.w	#Sonic_Alone,(Player_Selected_Flag).w	; is this a Sonic or Sonic and Tails game?
 		bls.s	Sonic_Control  	
 		move.b	#2,Obj_Player_Selected(a0)

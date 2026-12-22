@@ -120,6 +120,9 @@ TitleCard_SetupLevel:
 		st	(Update_HUD_timer).w
 		st	(Update_HUD_rings).w
 		st	(End_Level_Flag).w
+		move.b	#$1E,(Obj_Player_One+Obj_Subtype).w
+		move.b	#$1E,(Obj_Player_Two+Obj_Subtype).w	; Reset air
+		jsr	(Level_Load_Music).l			; Play music
 		bra.s	TitleCard_LoadAnimals
 ; Offset_0x024682:
 TitleCard_LoadMainGraphics:
